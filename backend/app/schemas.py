@@ -29,3 +29,7 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 办理人身份的可选承载方式；推荐使用 X-Operator 请求头。
+    # 缺省且请求头/查询参数也未携带身份时，动作保持原有不鉴权口径。
+    operator: str | None = None
+    actor: str | None = None

@@ -1,6 +1,8 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
+"""业务路由汇总：质检授权与交接路由先注册，通用资源路由后注册。
 
-from app.routers import resource
+``/api/qc/*`` 是具体路径，必须先于通用的 ``/api/{module}`` 动态路由注册，
+否则 ``qc`` 可能被当作模块 key 分派。
+"""
+from app.routers import qc, resource
 
-ROUTERS = [resource]
+ROUTERS = [qc, resource]

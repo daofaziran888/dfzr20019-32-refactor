@@ -13,6 +13,7 @@ from app.intake import router as intake_router
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
+from app.services.qc_bootstrap import bootstrap_scenario
 
 app = FastAPI(title="桥梁结构监测数据总线服务", version="1.0.0")
 
@@ -42,3 +43,6 @@ app.include_router(feature_router)
 app.include_router(intake_router)
 for module in ROUTERS:
     app.include_router(module.router)
+
+# 幂等落位 RQ32 质检场景资料（范围/委派/东段西段读数/交接凭据/既有回执）。
+bootstrap_scenario()
